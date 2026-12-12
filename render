@@ -1,0 +1,27 @@
+services:
+
+type: web
+name: house-of-crypto-puredgetrade
+runtime: python
+plan: free
+buildCommand: pip install -r requirements.txt
+startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+envVars:
+
+key: PYTHON_VERSION
+value: "3.11.9"
+
+key: SECRET_KEY
+generateValue: true
+
+key: ADMIN_EMAIL
+value: admin@houseofcryptopuredge.com
+
+key: ADMIN_PASSWORD
+sync: false
+
+key: ADMIN_ACCESS_KEY
+sync: false
+
+key: ADMIN_GATE_TOKEN
+value: hoc-vault
