@@ -51,6 +51,17 @@
         .crown-float {
             animation: crownFloat 2.4s ease-in-out infinite;
         }
+        .luxury-panel {
+            background: linear-gradient(145deg, rgba(13, 30, 71, 0.72), rgba(7, 17, 43, 0.94));
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(251, 191, 36, 0.14);
+        }
+        .luxury-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -16px rgba(245, 158, 11, 0.18);
+        }
     </style>
 </head>
 <body class="bg-brand-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-brand-950">
@@ -200,22 +211,22 @@
 
             <!-- Treasury & Investor Metrics Row -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="rounded-2xl bg-brand-900/80 border border-slate-800 p-5">
+                <div class="luxury-card rounded-2xl bg-brand-900/85 border border-amber-400/15 hover:border-amber-400/40 p-5">
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Quarterly Capital Flow</div>
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">$684.5M+</div>
                     <div class="text-xs text-slate-300 mt-1">Active Treasury Allocations</div>
                 </div>
-                <div class="rounded-2xl bg-brand-900/80 border border-slate-800 p-5">
+                <div class="luxury-card rounded-2xl bg-brand-900/85 border border-amber-400/15 hover:border-amber-400/40 p-5">
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Global Investors</div>
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">64,820+</div>
                     <div class="text-xs text-slate-300 mt-1">UK &amp; International Portfolios</div>
                 </div>
-                <div class="rounded-2xl bg-brand-900/80 border border-slate-800 p-5">
+                <div class="luxury-card rounded-2xl bg-brand-900/85 border border-amber-400/15 hover:border-amber-400/40 p-5">
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Settlement Reliability</div>
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">99.99%</div>
                     <div class="text-xs text-slate-300 mt-1">24h Yield &amp; Tier Cycles</div>
                 </div>
-                <div class="rounded-2xl bg-brand-900/80 border border-slate-800 p-5">
+                <div class="luxury-card rounded-2xl bg-brand-900/85 border border-amber-400/15 hover:border-amber-400/40 p-5">
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Investor Wealth Distributed</div>
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">$192.4M</div>
                     <div class="text-xs text-slate-300 mt-1">Compounding Tier Rewards</div>
@@ -358,7 +369,7 @@
             </div>
 
             <!-- Interactive Yield Projection Box -->
-            <div id="tierWalletCheckout" class="rounded-3xl bg-brand-900 border border-slate-800 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div id="tierWalletCheckout" class="luxury-panel rounded-3xl border border-amber-400/25 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <h3 class="font-display text-xl font-extrabold text-white">Tier Return Calculator</h3>
                     <div class="grid sm:grid-cols-2 gap-4">
@@ -482,8 +493,17 @@
                 highlight: 'Live Desk Mentorship',
             },
             {
+                badge: 'YOUTUBE WEALTH CREATOR & ANALYST',
+                title: 'YouTuber Market Commentary & Community',
+                subtitle: 'Crypto video breakdowns, market cycles, and education from our featured YouTuber.',
+                image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+                ctaLabel: 'Read Member Stories',
+                ctaTarget: '#testimonials',
+                highlight: 'YouTuber Spotlight',
+            },
+            {
                 badge: 'CHIEF EXECUTIVE INVESTOR & PROGRAM LEAD',
-                title: 'Executive Wealth Leadership & Vision',
+                title: 'CEO Wealth Leadership & Vision',
                 subtitle: 'Building enduring digital asset wealth through structured tiers and patient execution.',
                 image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80',
                 ctaLabel: 'Create Account',
@@ -491,10 +511,10 @@
                 highlight: 'CEO Wealth Desk',
             },
             {
-                badge: 'ALLEN BENCOMO • LONG-TERM MEMBER',
+                badge: 'ALLEN BRANCO • LONG-TERM MEMBER',
                 title: 'Upcoming Withdrawal Milestone: $90,709.00',
                 subtitle: 'Long-term portfolio growth prepared for upcoming settlement after disciplined cycles.',
-                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+                image: '',
                 ctaLabel: 'Read Full Testimony',
                 ctaTarget: '#testimonials',
                 highlight: '$90,709.00 Upcoming',
@@ -521,6 +541,15 @@
                 fullStory: 'As Chief Executive Officer of The House of Crypto_PuredgeTrade, our focus remains on structured wealth tiers, clear settlement rules, and guiding investors toward sustainable portfolio growth.',
             },
             {
+                id: 'youtuber-creator',
+                name: 'Featured Crypto YouTuber',
+                role: 'Market Educator & Content Creator • Crypto Cycle Analysis',
+                tag: 'YOUTUBER SPOTLIGHT STORY',
+                image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+                quote: '“Following structured tiers and patient market breakdowns keeps everyday investors focused on long-term wealth rather than panic.”',
+                fullStory: 'Our featured YouTuber shares market commentary, cycle observations, and practical wealth habits for investors following The House of Crypto_PuredgeTrade.',
+            },
+            {
                 id: 'brenda-w',
                 name: 'Brenda W.',
                 role: 'London, UK • Chief Leader & Gold Tier Member',
@@ -530,13 +559,13 @@
                 fullStory: 'Brenda W. shares how staying committed to structured Gold Tier cycles and clear allocation rules from London helped her grow her portfolio steadily with confidence and composure.',
             },
             {
-                id: 'allen-bencomo',
-                name: 'Allen Bencomo',
+                id: 'allen-branco',
+                name: 'Allen Branco',
                 role: 'allen@care4me.org • Long-Term Member • Total Investment to Withdraw: $90,709.00',
                 tag: 'UPCOMING WITHDRAWAL TESTIMONY',
-                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
-                quote: '“Testimony of upcoming withdrawal: Allen Bencomo (allen@care4me.org) • Total investment to withdraw: $90,709.00. Long-term membership taught me patience and clarity.”',
-                fullStory: 'Testimony of upcoming withdrawal: Name: Allen Bencomo | Email: allen@care4me.org | Total investment to withdraw: $90,709.00. Being a long-term member inside The House of Crypto_PuredgeTrade gave me steady patience, trust, and clear sight toward my upcoming withdrawal.',
+                textOnly: true,
+                quote: '“Testimony of upcoming withdrawal: Allen Branco (allen@care4me.org) • Total investment to withdraw: $90,709.00. Long-term membership taught me patience and clarity.”',
+                fullStory: 'Testimony of upcoming withdrawal: Name: Allen Branco | Email: allen@care4me.org | Total investment to withdraw: $90,709.00. Being a long-term member inside The House of Crypto_PuredgeTrade gave me steady patience, trust, and clear sight toward my upcoming withdrawal.',
             },
             {
                 id: 'haro-graduation',
@@ -592,9 +621,15 @@
                     </div>
                 </div>
                 <div class="md:col-span-5">
-                    <div class="h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-700/80 bg-brand-950">
-                        <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" />
-                    </div>
+                    ${slide.image
+                        ? `<div class="h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-700/80 bg-brand-950">
+                                <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" />
+                           </div>`
+                        : `<div class="h-56 sm:h-64 rounded-2xl border border-amber-400/25 bg-brand-950/90 p-6 flex flex-col justify-center space-y-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Written Testimony Only</span>
+                                <p class="font-display text-lg font-extrabold text-white">Allen Branco</p>
+                                <p class="text-xs text-slate-300 leading-relaxed">${slide.subtitle}</p>
+                           </div>`}
                 </div>
             `;
 
@@ -656,14 +691,20 @@
             const container = document.getElementById('testimonialsGrid');
             if (!container) return;
             container.innerHTML = STORIES_DATA.map((item) => {
-                const isAllen = item.id === 'allen-bencomo';
+                const isAllen = item.id === 'allen-branco' || item.textOnly;
                 const tagLabel = isAllen ? 'UPCOMING WITHDRAWAL TESTIMONY' : item.tag;
+                const mediaBlock = isAllen
+                    ? `<div class="rounded-2xl bg-brand-950/90 border border-amber-400/20 px-4 py-3 mb-4 text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center justify-between">
+                            <span>Text Testimony Only</span>
+                            <span class="text-emerald-400">$90,709.00</span>
+                       </div>`
+                    : `<div class="relative h-48 rounded-2xl overflow-hidden mb-4 bg-brand-950 border border-slate-800">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                       </div>`;
                 return `
                     <article onclick="openStoryModal('${item.id}')" class="cursor-pointer group rounded-3xl bg-brand-900/90 border border-slate-800 hover:border-amber-400/50 p-5 transition flex flex-col justify-between">
                         <div>
-                            <div class="relative h-48 rounded-2xl overflow-hidden mb-4 bg-brand-950 border border-slate-800">
-                                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                            </div>
+                            ${mediaBlock}
                             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">
                                 <i class="fa-solid fa-file-lines"></i>
                                 <span>${tagLabel}</span>
@@ -694,7 +735,7 @@
                         <button type="button" onclick="closeStoryModal()" aria-label="Close testimony" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center">
                             <i class="fa-solid fa-xmark text-sm"></i>
                         </button>
-                        <div class="h-52 rounded-2xl overflow-hidden bg-brand-950 border border-slate-800">
+                        <div id="storyModalMediaWrap" class="h-52 rounded-2xl overflow-hidden bg-brand-950 border border-slate-800">
                             <img id="storyModalImg" src="" alt="" class="w-full h-full object-cover" />
                         </div>
                         <div>
@@ -707,9 +748,18 @@
                 `;
                 document.body.appendChild(modal);
             }
-            const isAllen = item.id === 'allen-bencomo';
-            document.getElementById('storyModalImg').src = item.image;
-            document.getElementById('storyModalImg').alt = item.name;
+            const isAllen = item.id === 'allen-branco' || item.textOnly;
+            const mediaWrap = document.getElementById('storyModalMediaWrap');
+            const imgEl = document.getElementById('storyModalImg');
+            if (isAllen) {
+                if (mediaWrap) mediaWrap.classList.add('hidden');
+            } else {
+                if (mediaWrap) mediaWrap.classList.remove('hidden');
+                if (imgEl) {
+                    imgEl.src = item.image || '';
+                    imgEl.alt = item.name;
+                }
+            }
             document.getElementById('storyModalTag').textContent = isAllen ? 'UPCOMING WITHDRAWAL TESTIMONY' : item.tag;
             document.getElementById('storyModalName').textContent = item.name;
             document.getElementById('storyModalRole').textContent = item.role;
@@ -908,6 +958,32 @@
             if (badge) badge.textContent = 'Session Locked • Guest View';
         }
 
+        async function hydrateLiveMarketTicker() {
+            const ticker = document.getElementById('liveMarketTicker');
+            if (!ticker) return;
+            try {
+                const res = await fetch('/api/live-market');
+                if (!res.ok) return;
+                const data = await res.json();
+                const fmtCoin = (label, item, colorClass) => {
+                    if (!item || typeof item.price !== 'number') return '';
+                    const chg = typeof item.change_24h === 'number' ? item.change_24h : 0;
+                    const sign = chg >= 0 ? '+' : '';
+                    const priceStr = item.price < 1 ? item.price.toFixed(4) : item.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    return `<span class="${colorClass}">${label}/USD $${priceStr} (${sign}${chg.toFixed(2)}%)</span>`;
+                };
+                const html = [
+                    fmtCoin('BTC', data.btc, 'text-emerald-400'),
+                    fmtCoin('ETH', data.eth, 'text-sky-300'),
+                    fmtCoin('CRO', data.cro, 'text-amber-300'),
+                    fmtCoin('SOL', data.sol, 'text-purple-300'),
+                ].filter(Boolean).join('');
+                if (html) ticker.innerHTML = html;
+            } catch (_) {
+                // Keep default ticker values cleanly when offline or rate-limited.
+            }
+        }
+
         function scrollToSection(selector) {
             const target = document.querySelector(selector);
             if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -920,6 +996,7 @@
             renderTestimonials();
             updateSimulator();
             startHeroAutoRotate();
+            hydrateLiveMarketTicker();
             setTimeout(dismissWelcomeLoader, 1500);
         });
     </script>
