@@ -146,6 +146,38 @@
         </div>
     </header>
 
+    <!-- Official Spotlight Crypto.com Banner -->
+    <section id="cryptocom-spotlight" class="bg-brand-900/70 border-b border-slate-800/90 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-brand-900 via-brand-800/90 to-brand-900 border border-amber-400/25 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-xl">
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                            <i class="fa-solid fa-shield-check"></i> Official Spotlight Crypto.com
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                            <i class="fa-solid fa-rotate orbit-ring"></i> Rotating Badge Verified
+                        </span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">
+                        Deep Liquidity Routing, CRO Spot Settlement &amp; Institutional Custody Standards
+                    </h2>
+                    <p class="text-xs text-slate-300">
+                        CRO • BTC • ETH • USDT treasury routing paired with clear daily yield cycles and full principal return at tier completion.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <button type="button" onclick="selectPlan('GOLD', 25000)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-brand-950 text-xs font-extrabold uppercase tracking-wider transition">
+                        Explore Gold Tier
+                    </button>
+                    <button type="button" onclick="openAuthModal('register')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                        Open Investor Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Hero Showcase Carousel -->
     <section id="hero-carousel" class="relative py-10 sm:py-14 border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -182,7 +214,7 @@
                             <button type="button" onclick="nextHeroSlide()" aria-label="Next slide" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-amber-400 hover:text-brand-950 text-white flex items-center justify-center transition">
                                 <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
-                            <span id="heroSlideCounter" class="ml-2 text-xs font-semibold text-slate-300">Portfolio Showcase 1 of 6</span>
+                            <span id="heroSlideCounter" class="ml-2 text-xs font-semibold text-slate-300">Portfolio Showcase 1 of 7</span>
                         </div>
                         <div id="heroSlideDots" class="flex items-center gap-1.5"></div>
                     </div>
@@ -262,15 +294,15 @@
                     </div>
                 </div>
 
-                <div class="rounded-3xl bg-brand-900 border border-slate-800 overflow-hidden flex flex-col">
+                <div class="rounded-3xl bg-brand-900 border border-amber-400/35 overflow-hidden flex flex-col shadow-xl">
                     <div class="h-48 bg-brand-950 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80" alt="Chief Executive Investor and Program Lead" class="w-full h-full object-cover" />
+                        <img src="/assets/ceo-banner.jpg" alt="Chief Executive Investor and Program Lead (CEO) — The House of Crypto" class="w-full h-full object-cover object-top" />
                     </div>
                     <div class="p-6 space-y-2.5 flex-1">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">CEO Wealth Desk</span>
-                        <h3 class="font-display text-lg font-extrabold text-white">Chief Executive Officer &amp; Wealth Lead</h3>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Chief Executive Investor &amp; Program Lead (CEO)</span>
+                        <h3 class="font-display text-lg font-extrabold text-white">Chief Executive Investor &amp; Program Lead (CEO) — Teaching How to Build Wealth on The House of Crypto</h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Leading The House of Crypto_PuredgeTrade with disciplined capital strategy, structured wealth tiers, and long-term investor mentorship.
+                            Breaking down how everyday investors build lasting wealth through structured risk sizing, disciplined entries, and clear wealth tiers on The House of Crypto.
                         </p>
                     </div>
                 </div>
@@ -285,6 +317,34 @@
                         <p class="text-xs text-slate-300 leading-relaxed">
                             Haro leads the countdown to our Chief Programs and celebrates Chief Leader Program graduates stepping into senior wealth leadership.
                         </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedicated CEO Wealth Teaching Spotlight Card -->
+            <div class="luxury-panel rounded-3xl border border-amber-400/35 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-4">
+                    <div class="h-56 rounded-2xl overflow-hidden border border-amber-400/25 bg-brand-950">
+                        <img src="/assets/ceo-banner.jpg" alt="Chief Executive Investor and Program Lead (CEO) — The House of Crypto" class="w-full h-full object-cover object-top" />
+                    </div>
+                </div>
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                        Chief Executive Investor &amp; Program Lead (CEO) • The House of Crypto
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        Chief Executive Investor &amp; Program Lead (CEO) — Teaching How to Build Wealth on The House of Crypto
+                    </h3>
+                    <p class="text-sm text-slate-200 leading-relaxed bg-brand-950/75 border border-slate-800 rounded-2xl p-4">
+                        “As Chief Executive Investor &amp; Program Lead (CEO) of The House of Crypto, I teach how investors build lasting wealth through structured risk sizing, disciplined entries, and patient compounding across every tier.”
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button type="button" onclick="openStoryModal('ceo-leadership')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-brand-950 text-xs font-extrabold uppercase tracking-wider transition">
+                            Read CEO Wealth Teaching
+                        </button>
+                        <button type="button" onclick="openAuthModal('register')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                            Start With The House of Crypto
+                        </button>
                     </div>
                 </div>
             </div>
@@ -505,7 +565,7 @@
                 badge: 'CHIEF EXECUTIVE INVESTOR & PROGRAM LEAD',
                 title: 'CEO Wealth Leadership & Vision',
                 subtitle: 'Building enduring digital asset wealth through structured tiers and patient execution.',
-                image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80',
+                image: '/assets/ceo-banner.jpg',
                 ctaLabel: 'Create Account',
                 ctaTarget: 'auth:register',
                 highlight: 'CEO Wealth Desk',
@@ -533,12 +593,12 @@
         const STORIES_DATA = [
             {
                 id: 'ceo-leadership',
-                name: 'Chief Executive Officer (CEO)',
-                role: 'Founder & Wealth Lead • The House of Crypto_PuredgeTrade',
-                tag: 'CEO LEADERSHIP STORY',
-                image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80',
-                quote: '“Our mission is to build enduring wealth through disciplined allocation, transparent tiers, and calm conviction across every market cycle.”',
-                fullStory: 'As Chief Executive Officer of The House of Crypto_PuredgeTrade, our focus remains on structured wealth tiers, clear settlement rules, and guiding investors toward sustainable portfolio growth.',
+                name: 'Chief Executive Investor & Program Lead (CEO)',
+                role: 'CEO • Teaching How to Build Wealth on The House of Crypto',
+                tag: 'CEO WEALTH TEACHING STORY',
+                image: '/assets/ceo-banner.jpg',
+                quote: '“As Chief Executive Investor & Program Lead (CEO) of The House of Crypto, I teach how investors build lasting wealth through structured risk sizing and disciplined entries.”',
+                fullStory: 'Chief Executive Investor & Program Lead (CEO) — Teaching How to Build Wealth on The House of Crypto: Structured risk sizing, disciplined entries, clear tier rules, and patient compounding help investors build lasting wealth across market cycles.',
             },
             {
                 id: 'youtuber-creator',
@@ -1001,4 +1061,4 @@
         });
     </script>
 </body>
-</html>
+</html>à
