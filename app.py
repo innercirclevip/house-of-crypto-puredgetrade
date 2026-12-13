@@ -24,6 +24,7 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "AdminVault@2026")
 ADMIN_ACCESS_KEY = os.getenv("ADMIN_ACCESS_KEY", "HOC-ADMIN-KEY-2026")
 ADMIN_GATE_TOKEN = os.getenv("ADMIN_GATE_TOKEN", "hoc-vault")
 SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "support@houseofcryptopuredge.com")
+SUPPORT_WHATSAPP_UK = os.getenv("SUPPORT_WHATSAPP_UK", "+447723439971")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 hours
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./house_of_crypto_puredgetrade.db")
@@ -453,7 +454,7 @@ def run_security_checkup(payload: Optional[SecurityCheckupRequest] = None, db: S
         "checks": checks,
         "recommendations": recommendations,
         "support_desk": {
-            "whatsapp": "+1 7623540698",
+            "whatsapp": SUPPORT_WHATSAPP_UK,
             "email": SUPPORT_EMAIL,
         },
     }
@@ -717,7 +718,7 @@ def serve_admin_panel(gate: Optional[str] = None):
     """Serves the Admin Control Panel only when ?gate= matches ADMIN_GATE_TOKEN."""
     if gate != ADMIN_GATE_TOKEN:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
-    return """<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -758,7 +759,7 @@ def serve_admin_panel(gate: Optional[str] = None):
       <p id="admError" class="text-rose-400 text-xs mt-3 hidden"></p>
       <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between">
         <a href="/" class="hover:text-amber-300">← Back to Website</a>
-        <span>WhatsApp: +1 7623540698</span>
+        <span>UK WhatsApp: {SUPPORT_WHATSAPP_UK}</span>
       </div>
     </div>
   </div>
@@ -865,116 +866,116 @@ def serve_admin_panel(gate: Optional[str] = None):
 
   <script>
     let adminToken = sessionStorage.getItem('hoc_admin_token') || '';
-    if (adminToken) { showDashboard(); }
+    if (adminToken) {{ showDashboard(); }}
 
-    async function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {{
       e.preventDefault();
       const errEl = document.getElementById('admError');
       errEl.classList.add('hidden');
-      try {
-        const res = await fetch('/api/admin/login', {
+      try {{
+        const res = await fetch('/api/admin/login', {{
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{
             email: document.getElementById('admEmail').value,
             password: document.getElementById('admPassword').value,
             access_key: document.getElementById('admKey').value
-          })
-        });
+          }})
+        }});
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Authentication failed');
         adminToken = data.access_token;
         sessionStorage.setItem('hoc_admin_token', adminToken);
         showDashboard();
-      } catch (err) {
+      }} catch (err) {{
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
-      }
-    }
+      }}
+    }}
 
-    function showDashboard() {
+    function showDashboard() {{
       document.getElementById('adminLoginScreen').classList.add('hidden');
       document.getElementById('adminDashboard').classList.remove('hidden');
       refreshAdminData();
-    }
+    }}
 
-    function logoutAdmin() {
+    function logoutAdmin() {{
       sessionStorage.removeItem('hoc_admin_token');
       adminToken = '';
       location.reload();
-    }
+    }}
 
-    function notifyAdmin(msg) {
+    function notifyAdmin(msg) {{
       const el = document.getElementById('adminStatusBanner');
       el.textContent = msg;
       el.classList.remove('hidden');
-    }
+    }}
 
-    async function refreshAdminData() {
-      const headers = { 'Authorization': `Bearer ${adminToken}` };
+    async function refreshAdminData() {{
+      const headers = {{ 'Authorization': `Bearer ${{adminToken}}` }};
       const [ovRes, uRes, iRes, eRes] = await Promise.all([
-        fetch('/api/admin/overview', { headers }),
-        fetch('/api/admin/users', { headers }),
-        fetch('/api/admin/investments', { headers }),
-        fetch('/api/admin/support-emails', { headers })
+        fetch('/api/admin/overview', {{ headers }}),
+        fetch('/api/admin/users', {{ headers }}),
+        fetch('/api/admin/investments', {{ headers }}),
+        fetch('/api/admin/support-emails', {{ headers }})
       ]);
-      if (ovRes.status === 401 || uRes.status === 401) { logoutAdmin(); return; }
+      if (ovRes.status === 401 || uRes.status === 401) {{ logoutAdmin(); return; }}
       const ov = await ovRes.json();
       const users = await uRes.json();
       const investments = await iRes.json();
       const emails = eRes.ok ? await eRes.json() : [];
 
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Total Clients</span><div class="text-2xl font-extrabold text-white mt-1">${ov.total_users}</div></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Wallet Balances</span><div class="text-2xl font-extrabold text-amber-400 mt-1">$${Number(ov.total_wallet_balance).toLocaleString()}</div></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Principal Locked</span><div class="text-2xl font-extrabold text-sky-400 mt-1">$${Number(ov.total_principal_invested).toLocaleString()}</div></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Profits Paid</span><div class="text-2xl font-extrabold text-emerald-400 mt-1">$${Number(ov.total_profit_distributed).toLocaleString()}</div></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Support Emails</span><div class="text-2xl font-extrabold text-purple-400 mt-1">${ov.total_support_emails ?? emails.length}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Total Clients</span><div class="text-2xl font-extrabold text-white mt-1">${{ov.total_users}}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Wallet Balances</span><div class="text-2xl font-extrabold text-amber-400 mt-1">$${{Number(ov.total_wallet_balance).toLocaleString()}}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Principal Locked</span><div class="text-2xl font-extrabold text-sky-400 mt-1">$${{Number(ov.total_principal_invested).toLocaleString()}}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Profits Paid</span><div class="text-2xl font-extrabold text-emerald-400 mt-1">$${{Number(ov.total_profit_distributed).toLocaleString()}}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><span class="text-[10px] text-slate-400 uppercase">Support Emails</span><div class="text-2xl font-extrabold text-purple-400 mt-1">${{ov.total_support_emails ?? emails.length}}</div></div>
       `;
 
       const select = document.getElementById('editUserId');
-      select.innerHTML = users.map(u => `<option value="${u.id}">#${u.id} ${u.full_name} (${u.email})</option>`).join('');
+      select.innerHTML = users.map(u => `<option value="${{u.id}}">#${{u.id}} ${{u.full_name}} (${{u.email}})</option>`).join('');
 
       document.getElementById('usersTableBody').innerHTML = users.map(u => `
         <tr>
-          <td class="py-3 pr-4 font-bold text-slate-400">#${u.id}</td>
-          <td class="py-3 pr-4"><div class="font-bold text-white">${u.full_name}</div><div class="text-slate-400">${u.email}</div></td>
-          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold">${u.selected_plan}</span></td>
-          <td class="py-3 pr-4 font-extrabold text-emerald-400">$${Number(u.wallet_balance).toLocaleString()}</td>
-          <td class="py-3 pr-4 font-bold text-white">$${Number(u.total_profit_earned).toLocaleString()}</td>
-          <td class="py-3 pr-4 font-mono text-sky-300">${u.referral_code || '-'}</td>
-          <td class="py-3 pr-4 text-slate-300">${u.referred_by || '-'}</td>
-          <td class="py-3 font-bold text-amber-300">$${Number(u.referral_earnings || 0).toLocaleString()}</td>
+          <td class="py-3 pr-4 font-bold text-slate-400">#${{u.id}}</td>
+          <td class="py-3 pr-4"><div class="font-bold text-white">${{u.full_name}}</div><div class="text-slate-400">${{u.email}}</div></td>
+          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold">${{u.selected_plan}}</span></td>
+          <td class="py-3 pr-4 font-extrabold text-emerald-400">$${{Number(u.wallet_balance).toLocaleString()}}</td>
+          <td class="py-3 pr-4 font-bold text-white">$${{Number(u.total_profit_earned).toLocaleString()}}</td>
+          <td class="py-3 pr-4 font-mono text-sky-300">${{u.referral_code || '-'}}</td>
+          <td class="py-3 pr-4 text-slate-300">${{u.referred_by || '-'}}</td>
+          <td class="py-3 font-bold text-amber-300">$${{Number(u.referral_earnings || 0).toLocaleString()}}</td>
         </tr>
       `).join('');
 
       document.getElementById('investmentsTableBody').innerHTML = investments.map(inv => `
         <tr>
-          <td class="py-3 pr-4 font-bold text-slate-400">#${inv.id}</td>
-          <td class="py-3 pr-4 text-slate-300">User #${inv.user_id}</td>
-          <td class="py-3 pr-4 font-bold text-amber-300">${inv.plan_name}</td>
-          <td class="py-3 pr-4 font-extrabold text-white">$${Number(inv.principal_amount).toLocaleString()}</td>
-          <td class="py-3 pr-4 text-emerald-400">${inv.daily_roi_percent}% / day</td>
-          <td class="py-3 pr-4 text-slate-300">${inv.days_paid} / ${inv.total_days} days</td>
-          <td class="py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${inv.status === 'ACTIVE' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-200'}">${inv.status}</span></td>
+          <td class="py-3 pr-4 font-bold text-slate-400">#${{inv.id}}</td>
+          <td class="py-3 pr-4 text-slate-300">User #${{inv.user_id}}</td>
+          <td class="py-3 pr-4 font-bold text-amber-300">${{inv.plan_name}}</td>
+          <td class="py-3 pr-4 font-extrabold text-white">$${{Number(inv.principal_amount).toLocaleString()}}</td>
+          <td class="py-3 pr-4 text-emerald-400">${{inv.daily_roi_percent}}% / day</td>
+          <td class="py-3 pr-4 text-slate-300">${{inv.days_paid}} / ${{inv.total_days}} days</td>
+          <td class="py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${{inv.status === 'ACTIVE' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-200'}}">${{inv.status}}</span></td>
         </tr>
       `).join('');
 
       document.getElementById('supportEmailsBody').innerHTML = emails.length ? emails.map(em => `
         <tr>
-          <td class="py-3 pr-4 font-bold text-slate-400">#${em.id}</td>
-          <td class="py-3 pr-4"><div class="font-bold text-white">${em.sender_name}</div><div class="text-sky-300">${em.sender_email}</div></td>
-          <td class="py-3 pr-4"><div class="font-bold text-amber-300">${em.subject}</div><div class="text-slate-300 max-w-md">${em.message}</div></td>
-          <td class="py-3 pr-4 text-slate-300">${em.target_email}</td>
-          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${em.status === 'RESOLVED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${em.status}</span></td>
+          <td class="py-3 pr-4 font-bold text-slate-400">#${{em.id}}</td>
+          <td class="py-3 pr-4"><div class="font-bold text-white">${{em.sender_name}}</div><div class="text-sky-300">${{em.sender_email}}</div></td>
+          <td class="py-3 pr-4"><div class="font-bold text-amber-300">${{em.subject}}</div><div class="text-slate-300 max-w-md">${{em.message}}</div></td>
+          <td class="py-3 pr-4 text-slate-300">${{em.target_email}}</td>
+          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${{em.status === 'RESOLVED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}}">${{em.status}}</span></td>
           <td class="py-3">
-            ${em.status !== 'RESOLVED' ? `<button type="button" onclick="markEmailResolved(${em.id})" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] uppercase">Resolve</button>` : `<span class="text-emerald-400 font-bold">Done</span>`}
+            ${{em.status !== 'RESOLVED' ? `<button type="button" onclick="markEmailResolved(${{em.id}})" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] uppercase">Resolve</button>` : `<span class="text-emerald-400 font-bold">Done</span>`}}
           </td>
         </tr>
       `).join('') : `<tr><td colspan="6" class="py-4 text-slate-400 text-center">No customer service emails yet.</td></tr>`;
-    }
+    }}
 
-    async function saveUserBalance(e) {
+    async function saveUserBalance(e) {{
       e.preventDefault();
       const userId = Number(document.getElementById('editUserId').value);
       const walletVal = document.getElementById('editWallet').value;
@@ -982,51 +983,51 @@ def serve_admin_panel(gate: Optional[str] = None):
       const profitVal = document.getElementById('editProfit').value;
       const planVal = document.getElementById('editPlan').value;
 
-      const body = { user_id: userId };
+      const body = {{ user_id: userId }};
       if (walletVal !== '') body.wallet_balance = Number(walletVal);
       if (deltaVal !== '') body.wallet_delta = Number(deltaVal);
       if (profitVal !== '') body.total_profit_earned = Number(profitVal);
       if (planVal !== '') body.selected_plan = planVal;
 
-      const res = await fetch('/api/admin/users/balance', {
+      const res = await fetch('/api/admin/users/balance', {{
         method: 'POST',
-        headers: {
+        headers: {{
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${adminToken}`
-        },
+          'Authorization': `Bearer ${{adminToken}}`
+        }},
         body: JSON.stringify(body)
-      });
+      }});
       const data = await res.json();
-      if (!res.ok) {
+      if (!res.ok) {{
         notifyAdmin(data.detail || 'Failed to update client account.');
         return;
-      }
+      }}
       document.getElementById('editWallet').value = '';
       document.getElementById('editDelta').value = '';
       document.getElementById('editProfit').value = '';
       notifyAdmin(data.message || 'Client account updated.');
       refreshAdminData();
-    }
+    }}
 
-    async function markEmailResolved(ticketId) {
-      const res = await fetch(`/api/admin/support-emails/${ticketId}/resolve`, {
+    async function markEmailResolved(ticketId) {{
+      const res = await fetch(`/api/admin/support-emails/${{ticketId}}/resolve`, {{
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${adminToken}` }
-      });
+        headers: {{ 'Authorization': `Bearer ${{adminToken}}` }}
+      }});
       const data = await res.json();
-      notifyAdmin(data.message || `Ticket #${ticketId} marked resolved.`);
+      notifyAdmin(data.message || `Ticket #${{ticketId}} marked resolved.`);
       refreshAdminData();
-    }
+    }}
 
-    async function runPayoutCycle() {
-      const res = await fetch('/api/admin/payouts/run', {
+    async function runPayoutCycle() {{
+      const res = await fetch('/api/admin/payouts/run', {{
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${adminToken}` }
-      });
+        headers: {{ 'Authorization': `Bearer ${{adminToken}}` }}
+      }});
       const data = await res.json();
       notifyAdmin(data.message || '24h ROI payout cycle executed.');
       refreshAdminData();
-    }
+    }}
   </script>
 </body>
 </html>"""
